@@ -117,8 +117,10 @@ mathematical proofs live together:
 - **Protocol:** Consensus is designed to be specified by formal laws in Bend
   and proved across mirrored clients in Bend and Lean, alongside reference
   clients in C, TypeScript, Go, and other languages. (The C client is built and
-  tested; the laws, proofs, and Bend-to-NanoBend pipeline are not built yet:
-  see Section 5.)
+  tested, not proved. Its twin in Bend, `bend/`, is built, and the laws in
+  `bend/LAWS.bend` are proved of it: `bend PROOF.bend` says ALL PROOFS CHECK.
+  The Lean proofs and the Bend-to-NanoBend pipeline are not built yet: see
+  Section 5.)
 
 ### 1.5 Speed and Its Tradeoffs
 
@@ -480,9 +482,10 @@ No mainnet is live. A reference C client (8,659 lines) runs local and multi-node
 test networks on macOS and Linux, including node, miner, wallet, and block
 explorer. Remaining work before launch:
 
-- **Formal verification:** The protocol laws, Bend and Lean proofs, and the
-  Bend-to-NanoBend compilation pipeline are not built yet; the C client is
-  tested, not proved.
+- **Formal verification:** The protocol laws are proved in Bend of the
+  client's Bend twin (`bend PROOF.bend`), assuming SHA3-256 is strong; the C
+  client is tested, not proved. The Lean proofs and the Bend-to-NanoBend
+  compilation pipeline are not built yet.
 - **Metering:** The stack a run can use per unit of work is measured (under 16
   bytes), not proved.
 - **Linear loading:** Loading code is measured linear in input size, not
